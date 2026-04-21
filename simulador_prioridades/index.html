@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Pedidos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1>Gestión de Pedidos</h1>
+
+<div id="app">
+  <div id="sidebar">
+
+    <div>
+      <div class="label">Criterio de ordenamiento</div>
+      <select id="criterio">
+        <option value="produccion">Tiempo de producción</option>
+        <option value="entrega">Tiempo de entrega</option>
+        <option value="prioridad">Prioridad</option>
+      </select>
+    </div>
+
+    <div>
+      <div class="label">Algoritmo</div>
+      <select id="algoritmo">
+        <option value="bubble">Bubble Sort</option>
+        <option value="insertion">Insertion Sort</option>
+        <option value="selection">Selection Sort</option>
+        <option value="shell">Shell Sort</option>
+      </select>
+    </div>
+
+    <div>
+      <div class="label">Orden</div>
+      <select id="orden">
+        <option value="asc">Ascendente ↑</option>
+        <option value="desc">Descendente ↓</option>
+      </select>
+    </div>
+
+    <div>
+      <div class="label">Velocidad de animación</div>
+      <select id="velocidad">
+        <option value="450">Lenta</option>
+        <option value="180" selected>Normal</option>
+        <option value="60">Rápida</option>
+        <option value="0">Instantánea</option>
+      </select>
+    </div>
+
+    <div>
+      <div class="label">Cantidad de pedidos</div>
+      <select id="cantidad">
+        <option value="8">8 pedidos</option>
+        <option value="10" selected>10 pedidos</option>
+        <option value="14">14 pedidos</option>
+      </select>
+    </div>
+
+    <button class="btn btn-blue" id="btnGenerar" onclick="generarPedidos()">Generar pedidos</button>
+    <button class="btn btn-green" id="btnOrdenar" onclick="ordenarPedidos()" disabled>Ordenar</button>
+
+    <div class="mejor-card" id="mejor-card">
+      <div class="label">Pedido prioritario</div>
+      <div class="mejor-txt" id="mejor-txt"></div>
+    </div>
+
+    <div id="legend">
+      <span><span class="dot dot-blue"></span>Normal</span>
+      <span><span class="dot dot-red"></span>Comparando</span>
+      <span><span class="dot dot-green"></span>Ordenado</span>
+    </div>
+
+  </div>
+
+  <div id="main">
+
+    <div id="stats">
+      <div class="stat-card">
+        <div class="stat-val" id="s-total">—</div>
+        <div class="stat-lbl">Pedidos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="s-swaps">—</div>
+        <div class="stat-lbl">Intercambios</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="s-comps">—</div>
+        <div class="stat-lbl">Comparaciones</div>
+      </div>
+    </div>
+
+    <div id="viz-area"></div>
+
+    <div id="status-bar">Genera pedidos para comenzar.</div>
+
+    <div id="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Producción (min)</th>
+            <th>Entrega (min)</th>
+            <th>Prioridad</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/simulador.js"></script>
+</body>
+</html>
